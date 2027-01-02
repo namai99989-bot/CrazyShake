@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>《瘋狂搖搖杯》開店前準備手帳</title>
+  <style>
+    :root {
+      --milk-tea: #c69c72;
+      --milk-tea-dark: #7d5638;
+      --cream: #fdf8ef;
+      --paper: #fffdf9;
+      --matcha: #6f9a76;
+      --strawberry: #e98a9e;
+      --gold: #f0b83a;
+      --ink: #3a2b20;
+      --navy: #1f2a44;
+      --muted: #7a6656;
+      --border: #3a2b20;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(rgba(198, 156, 114, 0.22) 1px, transparent 0),
+        radial-gradient(rgba(111, 154, 118, 0.14) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      padding-bottom: 120px;
+    }
+
+    .app-shell { max-width: 960px; margin: 0 auto; padding: 16px 14px 28px; }
+
+    .journal-header {
+      background: var(--paper);
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 0 var(--milk-tea-dark);
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .tape {
+      position: absolute; top: -10px; width: 76px; height: 22px;
+      background: rgba(233, 138, 158, 0.65); border: 2px solid var(--border);
+      border-radius: 4px; transform: rotate(-3deg);
+    }
+    .tape.left { left: 22px; }
+    .tape.right { right: 20px; left: auto; background: rgba(111, 154, 118, 0.65); transform: rotate(4deg); }
+
+    .brand-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand-title { margin: 0; font-size: 1.3rem; font-weight: 800; }
+
+    .stamp {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold); border: 2px solid var(--border); border-radius: 999px;
+      padding: 4px 12px; font-size: 0.84rem; font-weight: 700; transform: rotate(2deg);
+    }
+
+    .stepper { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+    .step-pill {
+      border: 2.5px solid var(--border); border-radius: 14px; padding: 9px 6px;
+      background: #f5ede0; color: var(--ink); font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .step-pill.active { background: var(--gold); box-shadow: 0 3px 0 var(--border); transform: translateY(-2px); }
+    .step-pill.done { background: #d9eedc; }
+    .step-pill:disabled { opacity: 0.55; cursor: not-allowed; background: #e7e1d8; }
+
+    .stage-card {
+      background: var(--paper); border: 3px solid var(--border); border-radius: 24px;
+      padding: 20px 18px; box-shadow: 0 7px 0 rgba(58, 43, 32, 0.18); transform: rotate(-0.3deg);
+    }
+    .stage-title { margin: 0 0 6px; font-size: 1.28rem; font-weight: 800; }
+    .stage-desc { margin: 0 0 16px; color: var(--muted); line-height: 1.6; font-size: 0.96rem; }
+
+    /* 刮刮樂 */
+    .cork-wrap {
+      position: relative; max-width: 460px; margin: 0 auto 18px; padding: 22px 8px;
+      background: radial-gradient(#1f2a4414 1px, transparent 1.5px) 0 0 / 9px 9px, linear-gradient(160deg, #e9dcc0, #d8c7a3);
+      border-radius: 20px; border: 2px solid var(--border); color: var(--navy);
+    }
+    .ticket-card {
+      position: relative; transform: rotate(-1.6deg);
+      background: repeating-linear-gradient(-35deg, transparent 0 7px, #1f2a440a 7px 8px), #f6e7b8;
+      box-shadow: 3px 6px 0 var(--navy), 6px 12px 18px rgba(0, 0, 0, 0.25);
+      border: 2px solid var(--navy); padding: 16px 14px 14px 56px;
+    }
+    .pin {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+      width: 18px; height: 18px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff9ab0, #e8466a 55%, #8a1e36);
+      box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.38); z-index: 3;
+    }
+    .stub-rail {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 46px;
+      border-right: 2px dashed var(--navy); background: var(--navy);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 8px 0;
+    }
+    .stub-vert { writing-mode: vertical-rl; color: #f6e7b8; font-size: 10px; letter-spacing: 4px; }
+    .stub-chip { display: flex; flex-direction: column; align-items: center; color: #f6e7b8; font-size: 11px; font-weight: 900; gap: 2px; }
+    .stub-circle { width: 36px; height: 36px; border-radius: 50%; background-size: 80%; background-position: center; background-repeat: no-repeat; background-color: #f6e7b8; }
+    .ticket-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .ticket-title { font-size: 30px; font-weight: 900; line-height: 1.05; letter-spacing: 3px; text-shadow: 3px 3px 0 #4fb7c9; }
+    .sugar-seal { font-size: 16px; font-weight: 900; color: #e8466a; border: 1.5px solid #e8466a; padding: 2px 4px; border-radius: 2px; transform: rotate(8deg); white-space: nowrap; }
+    .scratch-grid { display: flex; justify-content: space-between; margin-top: 14px; gap: 4px; }
+    .scratch-slot { position: relative; width: 58px; height: 58px; border: 2px solid var(--navy); background: #fffdf5; overflow: hidden; border-radius: 4px; }
+    .scratch-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+    .ticket-rule { margin-top: 12px; border: 1.5px dashed var(--navy); padding: 8px 10px; background: #fffdf5; font-size: 11px; }
+    .ticket-odds { margin-top: 10px; border: 1.5px solid var(--navy); background: var(--navy); color: #f6e7b8; padding: 8px 10px; font-size: 11px; }
+
+    /* 圖片比例 */
+    .img-1x1 { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; border: 2.5px solid var(--border); background: #f4ece0; display: block; }
+    .img-16x9 { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; border: 2.5px solid var(--border); background: #f4ece0; display: block; }
+
+    /* 左員工右制服（皆 3:4 完整不截切，制服放大 75%） */
+    .staff-vs-uniform {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 780px) {
+      .staff-vs-uniform {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      }
+    }
+
+    .showcase-box {
+      background: #fdfbf7;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .img-3x4-avatar {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .img-3x4-uniform {
+      width: 100%;
+      max-width: 455px;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .grid-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    @media (min-width: 640px) { .grid-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .item-card, .theme-card, .staff-card, .recipe-card {
+      background: #fff; border: 2.5px solid var(--border); border-radius: 18px;
+      padding: 14px; box-shadow: 0 4px 0 rgba(58, 43, 32, 0.16);
+    }
+
+    .badge { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1.5px solid var(--border); background: #f7efe2; }
+    .badge.tier-R { background: #e8eef5; }
+    .badge.tier-SR { background: #d9f2e6; }
+    .badge.tier-SSR { background: #fff0c2; }
+    .badge.tier-UR { background: #ffe0ec; }
+
+    .meta-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; font-size: 0.94rem; line-height: 1.55; }
+    @media (min-width: 600px) { .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .meta-item { background: #fdf9f2; border: 1.5px solid #e5d8c5; border-radius: 12px; padding: 9px 11px; }
+
+    .stat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .stat-chip { background: #fdf3e2; border: 1.8px solid var(--border); border-radius: 10px; padding: 4px 8px; font-size: 0.85rem; font-weight: 700; }
+
+    .btn {
+      border: 2.5px solid var(--border); border-radius: 16px; padding: 11px 16px;
+      font-size: 0.95rem; font-weight: 800; cursor: pointer; background: var(--gold);
+      color: var(--ink); box-shadow: 0 4px 0 var(--border); text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn.matcha { background: #bfe3c5; }
+    .btn.pink { background: #ffd1dc; }
+    .btn.blue { background: #d5e8ff; }
+    .btn.ghost { background: var(--paper); }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0; }
+    .status-banner { margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: #fff3cd; border: 2px solid var(--border); font-weight: 800; font-size: 0.94rem; }
+
+    .checklist { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+    .checklist li { background: #f4fbf5; border: 2px solid var(--border); border-radius: 12px; padding: 10px 14px; font-weight: 700; }
+
+    .link-box { margin-top: 18px; padding: 14px; border-radius: 16px; background: #fff9ec; border: 2px dashed var(--border); text-align: left; font-size: 0.9rem; }
+    .link-box a { color: var(--navy); font-weight: 700; word-break: break-all; }
+
+    .bottom-dock { position: fixed; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 3px solid var(--border); padding: 10px 14px; z-index: 50; }
+    .bottom-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .dock-status { font-size: 0.88rem; font-weight: 800; color: var(--milk-tea-dark); }
+    .dock-btns { display: flex; gap: 8px; width: 100%; }
+    @media (min-width: 600px) { .dock-btns { width: auto; } }
+    .dock-btns .btn { flex: 1; padding: 11px 14px; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="journal-header">
+      <div class="tape left"></div>
+      <div class="tape right"></div>
+      <div class="brand-row">
+        <h1 class="brand-title">🧋 《瘋狂搖搖杯》開店準備手帳</h1>
+        <span class="stamp">特調認證章 NO.0714-043</span>
+      </div>
+      <nav class="stepper" id="stepper"></nav>
+    </header>
+
+    <main class="stage-card" id="stageContainer"></main>
+  </div>
+
+  <footer class="bottom-dock">
+    <div class="bottom-inner">
+      <div class="dock-status" id="dockStatus">目前狀態：尚未完成</div>
+      <div class="dock-btns">
+        <button class="btn ghost" id="prevBtn" type="button">上一步</button>
+        <button class="btn ghost" id="rerollBtn" type="button">重新抽一次</button>
+        <button class="btn matcha" id="nextBtn" type="button" disabled>下一步</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const OPENING_URL = "https://caveduck.io/zh-hant/characters/b9d680b9-a505-4271-b7be-0958f203aef2?rc=szP52uw3xs";
+
+    const INGREDIENT_IMAGES = {
+      "奶茶": "https://iili.io/79GGnjPJ.png",
+      "冰沙": "https://iili.io/JeyT6GBP.png",
+      "咖啡": "https://iili.io/ahBxNAG1.png",
+      "紅茶": "https://iili.io/cmqBpPgP.png",
+      "雪泡": "https://iili.io/nkbP7Heu.png",
+      "綠茶": "https://iili.io/WnEqgk5P.png",
+      "冰水": "https://iili.io/oqH8DRro.png",
+      "熱水": "https://iili.io/DwgEv9gZ.png",
+      "四季春": "https://iili.io/R5ajpBgQ.png",
+      "玄米茶": "https://iili.io/ybA3T7BD.png",
+      "伯爵茶": "https://iili.io/vVwxpQE1.png",
+      "金萱": "https://iili.io/4LrWGhmY.png",
+      "青茶": "https://iili.io/gP9ag8A5.png",
+      "炭焙烏龍": "https://iili.io/KepMP2rU.png",
+      "凍頂烏龍": "https://iili.io/8nwhwhFZ.png",
+      "氣泡水": "https://iili.io/QocmSTCq.png",
+      "康普茶": "https://iili.io/BeNveEma.png",
+      "焙茶": "https://iili.io/iV43p6Jj.png",
+      "蜜香紅茶": "https://iili.io/1VgxjH1k.png",
+      "鴨屎香單叢茶": "https://iili.io/9HuT2ZEu.png",
+      "鐵觀音": "https://iili.io/GVd3CJHq.png",
+      "木瓜": "https://iili.io/o9M2vbYD.png",
+      "水蜜桃": "https://iili.io/CprotEW2.png",
+      "石榴": "https://iili.io/tmZctd1P.png",
+      "百香果": "https://iili.io/CPBFRuH3.png",
+      "西瓜": "https://iili.io/PiofNQZ8.png",
+      "芒果": "https://iili.io/Ma6HJ9sA.png",
+      "奇異果": "https://iili.io/don4Bntw.png",
+      "枇杷": "https://iili.io/VF3Ztd26.png",
+      "芭樂": "https://iili.io/Y353KWy3.png",
+      "金桔": "https://iili.io/1roPPV54.png",
+      "青蘋": "https://iili.io/x11pV2ny.png",
+      "哈密瓜": "https://iili.io/dWtKoaNF.png",
+      "柳橙": "https://iili.io/KcwHGqDK.png",
+      "香蕉": "https://iili.io/v7nq4M3G.png",
+      "桂圓": "https://iili.io/9eAwLpCw.png",
+      "烏梅": "https://iili.io/KGyK3KMv.png",
+      "草莓": "https://iili.io/NFGsyYgW.png",
+      "荔枝": "https://iili.io/U9XCgQ8t.png",
+      "情人果": "https://iili.io/Rf3AFxv3.png",
+      "梅子": "https://iili.io/m8mcas6W.png",
+      "番茄": "https://iili.io/BMLtW7Su.png",
+      "楊桃": "https://iili.io/fJM2z2JM.png",
+      "葡萄": "https://iili.io/khSGa5TR.png",
+      "葡萄柚": "https://iili.io/3wievELr.png",
+      "酪梨": "https://iili.io/eNUFXk5R.png",
+      "榴槤": "https://iili.io/HjxoXEd9.png",
+      "鳳梨": "https://iili.io/jN161Dtg.png",
+      "檸檬": "https://iili.io/VZFJfU9V.png",
+      "藍莓": "https://iili.io/CJHwQZj3.png",
+      "覆盆莓": "https://iili.io/Aaoi7BXA.png",
+      "紅柚": "https://iili.io/rKE6aKXx.png",
+      "香水檸檬": "https://iili.io/oqm5fFz8.png",
+      "無花果": "https://iili.io/G32E2Prt.png",
+      "黑醋栗": "https://iili.io/UW4rBWGc.png",
+      "蔓越莓": "https://iili.io/qg4E7aAd.png",
+      "蘭花": "https://iili.io/94HCjw3N.png",
+      "可可粉": "https://iili.io/ppV3SVk9.png",
+      "抹茶": "https://iili.io/4fV3ntcs.png",
+      "洛神花": "https://iili.io/aYmvPw9Y.png",
+      "茉莉花": "https://iili.io/yqbEtTyj.png",
+      "菊花": "https://iili.io/Yk1oRyfJ.png",
+      "芋頭": "https://iili.io/Vx858PsN.png",
+      "胚芽": "https://iili.io/2YHAtaQV.png",
+      "蜂蜜": "https://iili.io/GqFkNN7N.png",
+      "仙草": "https://iili.io/koPtDk9S.png",
+      "布丁": "https://iili.io/Knx2pbYE.png",
+      "杏仁": "https://iili.io/4en2jQEF.png",
+      "珍珠": "https://iili.io/xkT6f8HK.png",
+      "紅豆": "https://iili.io/kG7kQTdg.png",
+      "煉乳": "https://iili.io/DdDSkz64.png",
+      "海鹽奶蓋": "https://iili.io/UM4XxDyW.png",
+      "起司奶蓋": "https://iili.io/P464AuqJ.png",
+      "鮮奶": "https://iili.io/h4mDN6bV.png",
+      "厚乳": "https://iili.io/PCMVyevv.png",
+      "宇治抹茶粉": "https://iili.io/3ddG7R8m.png",
+      "黑糖漿": "https://iili.io/ZuVSPLGo.png",
+      "蕨餅": "https://iili.io/iNpmobXK.png",
+      "櫻花糖漿": "https://iili.io/RWVD8P8g.png"
+    };
+
+    const RECIPE_IMAGES = {
+      "茉香奶茶": "https://iili.io/8B7FaG2N.png",
+      "珍珠奶茶": "https://iili.io/fc8PGHWq.png",
+      "珍珠熱奶茶": "https://iili.io/B5nPn1Qm.png",
+      "芋香奶茶": "https://iili.io/4dWNA3oB.png",
+      "仙草奶茶": "https://iili.io/MSQJ19zH.png",
+      "布丁奶茶": "https://iili.io/XS9UF2hr.png",
+      "杏仁冰奶茶": "https://iili.io/RbaUbAT4.png",
+      "杏仁熱奶茶": "https://iili.io/BYSTMQ8d.png",
+      "胚芽冰奶茶": "https://iili.io/sqLebpBY.png",
+      "胚芽熱奶茶": "https://iili.io/iW7C8uUg.png",
+      "木瓜紅茶": "https://iili.io/cxeApuh6.png",
+      "木瓜綠茶": "https://iili.io/dPYx1XyX.png",
+      "木瓜牛奶": "https://iili.io/Heca7vvK.png",
+      "水蜜桃紅茶": "https://iili.io/W437tGQg.png",
+      "水蜜桃綠茶": "https://iili.io/Rtd12Eq4.png",
+      "石榴紅茶": "https://iili.io/XfiH5tB7.png",
+      "百香紅茶": "https://iili.io/RhfVmG4T.png",
+      "百香綠茶": "https://iili.io/KU3fNtPP.png",
+      "水果茶": "https://iili.io/npv1yVBr.png",
+      "金桔熱茶": "https://iili.io/W9xTkHEQ.png",
+      "金桔檸檬汁": "https://iili.io/2yuAN1NV.png",
+      "招牌桔茶": "https://iili.io/jPEsfK9M.png",
+      "青蘋紅茶": "https://iili.io/Vt6u5Ecz.png",
+      "青蘋綠茶": "https://iili.io/5HjHCKAJ.png",
+      "哈密瓜珍珠奶茶": "https://iili.io/zkwx2DRR.png",
+      "蜜瓜奶綠": "https://iili.io/1ZvmovCf.png",
+      "柳橙紅茶": "https://iili.io/vTPtGsvM.png",
+      "泡沫紅茶": "https://iili.io/x1p2AVkc.png",
+      "泡沫綠茶": "https://iili.io/2G6jcvsA.png",
+      "珍珠紅茶": "https://iili.io/mftLxPCN.png",
+      "珍珠綠茶": "https://iili.io/tbqU2kQW.png",
+      "宇治抹茶蕨餅冰沙": "https://i.postimg.cc/NMWqgLSj/yu-zhi-mo-cha-jue-bing-bing-sha.png",
+      "焙茶黑糖雪泡": "https://i.postimg.cc/KcMh0r3g/bei-cha-hei-tang-xue-pao.png",
+      "草莓巧克力冰沙": "https://i.postimg.cc/26PRz3MH/cao-mei-qiao-ke-li-bing-sha.png",
+      "櫻花荔枝雪泡": "https://i.postimg.cc/ZKzt2B6f/ying-hua-li-zhi-xue-pao.png"
+    };
+
+    const THEMES = [
+      { id: 1, name: "港式茶餐廳復古風", themeTitle: "冰室手搖茶檔", decor: "綠白磁磚、紅色塑膠椅、舊式吊扇、霓虹招牌、鐵閘、茶餐廳菜單燈箱、懷舊海報。", palette: "墨綠、奶白、磚紅、古銅金。", audience: "懷舊打卡族、港式文化愛好者、上班族、家庭客。", preference: "絲襪奶茶、鴛鴦、凍檸茶、茶走、少糖。", interaction: "喜歡點「經典款」，會在意茶味濃度、奶味和價格。", img: "https://iili.io/9rSeA8ti.png", multiplier: 1.30, ratingBonus: 0.22 },
+      { id: 2, name: "日式喫茶店風", themeTitle: "昭和喫茶手搖屋", decor: "木質吧台、深綠絲絨座椅、彩色玻璃燈、復古海報、手寫菜單、陶瓷杯、暖黃燈光。", palette: "焦糖棕、墨綠、奶油白、暗紅。", audience: "文青、情侶、拍照客、日系甜品愛好者。", preference: "抹茶、焙茶、黑糖、蕨餅、柚子、草莓牛奶。", interaction: "重視儀式感、杯具、層次和環境氛圍，願意為限定甜品配料加價。", img: "https://iili.io/1FusWV9g.png", multiplier: 1.25, ratingBonus: 0.20 },
+      { id: 3, name: "韓國首爾咖啡館風", themeTitle: "首爾街角甜點茶屋", decor: "奶白牆面、拱形門窗、木質層架、韓文手寫字、圓形吊燈、乾花、鏡面打卡牆。", palette: "奶油白、淺木色、霧粉、鼠尾草綠。", audience: "年輕女生、韓劇粉、閨蜜聚會、打卡族。", preference: "香蕉牛奶、柚子茶、五味子、紅豆年糕、草莓、焦糖咖啡。", interaction: "喜歡高顏值、可愛包裝、季節限定和適合拍照的漸層飲品。", img: "https://iili.io/CmHp14a4.png", multiplier: 1.28, ratingBonus: 0.18 },
+      { id: 4, name: "泰國夜市熱帶風", themeTitle: "曼谷夜市手搖攤", decor: "竹藤家具、彩色燈泡、熱帶植物、木製招牌、夜市布幔、繽紛塑膠凳、泰式圖案瓷磚。", palette: "橘紅、翡翠綠、芒果黃、椰奶白。", audience: "旅遊愛好者、熱帶風打卡族、朋友聚會、重口味飲品客。", preference: "泰式奶茶、芒果糯米、椰奶、香蘭葉、羅望子、百香果。", interaction: "喜歡濃甜、濃香、冰量足和色彩鮮豔的飲品。", img: "https://iili.io/qx1kEN6q.png", multiplier: 1.24, ratingBonus: 0.15 },
+      { id: 5, name: "台灣古早味茶舖風", themeTitle: "巷弄古早味手搖茶舖", decor: "紅磚牆、木門框、竹籃、舊式鐵窗、手寫價目表、燈籠、復古糖果罐、木凳。", palette: "磚紅、木棕、米白、茶葉綠。", audience: "親子家庭、長輩、懷舊客、在地文化愛好者。", preference: "紅茶、綠茶、珍珠、仙草、愛玉、冬瓜茶、梅子、芋頭。", interaction: "重視用料實在、甜度可調、價格親民，喜歡經典配料。", img: "https://iili.io/htgomHzc.png", multiplier: 1.22, ratingBonus: 0.18 },
+      { id: 6, name: "極簡北歐茶屋風", themeTitle: "北歐森林茶飲實驗室", decor: "淺木吧台、白色牆面、黑色金屬線條、大型窗戶、少量綠植、簡約座椅、無字菜單板。", palette: "米白、淺灰、原木色、低飽和綠。", audience: "辦公族、獨處客、文青、健康取向顧客。", preference: "無糖茶、冷萃、燕麥奶、水果茶、草本茶、低熱量配料。", interaction: "在意糖度、熱量、咖啡因和原料來源，不喜歡過度裝飾。", img: "https://iili.io/ycgH5cTp.png", multiplier: 1.26, ratingBonus: 0.16 },
+      { id: 7, name: "夢幻公主甜品風", themeTitle: "童話城堡甜品茶屋", decor: "拱形門、蕾絲窗簾、水晶吊燈、粉色絲絨椅、蝴蝶結、珍珠飾品、花朵牆、夢幻鏡面。", palette: "櫻花粉、薰衣草紫、奶油白、香檳金。", audience: "少女、情侶、生日聚會、拍照打卡族。", preference: "草莓、荔枝、櫻花、玫瑰、雲朵奶泡、彩色果凍、奶油頂。", interaction: "喜歡限定杯、閃亮配料、可愛造型和高顏值漸層。", img: "https://iili.io/fNy4gDDz.png", multiplier: 1.25, ratingBonus: 0.17 },
+      { id: 8, name: "街頭潮流塗鴉風", themeTitle: "城市街頭搖搖實驗室", decor: "水泥牆、霓虹燈、塗鴉、金屬網架、滑板、潮流海報、工業吊燈、黑色吧台。", palette: "黑灰、螢光綠、電光藍、亮橘。", audience: "年輕潮流客、學生、遊戲玩家、朋友團體。", preference: "氣泡飲、濃茶、咖啡、酒精感飲品、多層配料、強烈口味。", interaction: "喜歡創新、搞怪、挑戰性口味和可分享的限定活動。", img: "https://iili.io/ojdFnneS.png", multiplier: 1.23, ratingBonus: 0.15 },
+      { id: 9, name: "復古唱片音樂茶館", themeTitle: "黑膠唱片手搖茶館", decor: "黑膠唱片牆、木質櫃台、老式音響、暖黃燈、皮革沙發、復古麥克風、音樂海報。", palette: "深棕、酒紅、墨黑、金黃。", audience: "音樂愛好者、情侶、上班族、夜間聚會客。", preference: "咖啡奶茶、焙茶、巧克力、焦糖、威士忌風味、濃郁奶蓋。", interaction: "重視氛圍、音樂和座位舒適度，適合停留較久。", img: "https://iili.io/atTRCfGM.png", multiplier: 1.27, ratingBonus: 0.19 },
+      { id: 10, name: "自然農場果茶風", themeTitle: "田園果園手搖茶舖", decor: "原木桌椅、藤編燈罩、植物架、水果籃、麻布窗簾、手繪果園壁畫、自然採光。", palette: "草綠、米黃、原木色、果實橘紅。", audience: "親子家庭、健康取向顧客、戶外愛好者、農產文青。", preference: "新鮮水果茶、蜂蜜、香草、穀物、芋泥、燕麥奶、低糖飲品。", interaction: "在意天然、無添加、季節水果和可追溯原料。", img: "https://iili.io/S1sq2fjS.png", multiplier: 1.25, ratingBonus: 0.18 },
+      { id: 11, name: "賽博霓虹搖搖站", themeTitle: "賽博霓虹搖搖站", decor: "全息菜單燈牌、不鏽鋼流理台、冷藍與螢光紫燈管、透明搖杯展示架、金屬吧台。", palette: "電光藍、螢光紫、碳黑、銀灰。", audience: "夜貓工程師、電競玩家、潮酷拍照客、深夜外送族。", preference: "冰沙、氣泡特調、高咖啡因、微甜或獵奇混搭。", interaction: "會用科技術語點單，對漸層杯身和「超能提神」命名特別買單。", img: "https://iili.io/si99m6uf.png", multiplier: 1.26, ratingBonus: 0.17 },
+      { id: 12, name: "森林精靈茶寮", themeTitle: "森林精靈茶寮", decor: "苔蘚牆、原木吧台、垂吊乾燥花、玻璃瓶草本標本、暖黃射燈。", palette: "苔綠、原木棕、象牙白、暖金。", audience: "療癒系旅人、植物控、慢活散步族、自然系創作者。", preference: "花茶、果茶、無糖／微糖、凍類口感。", interaction: "喜歡聽茶底故事，對「去寒／舒壓」功效與植物香氣很敏感。", img: "https://iili.io/sSYYGgU5.png", multiplier: 1.24, ratingBonus: 0.18 },
+      { id: 13, name: "復古唱片行搖搖吧", themeTitle: "復古唱片行搖搖吧", decor: "黑膠牆面、卡帶收納櫃、舊音箱、琥珀色燈泡、金屬吧台椅。", palette: "琥珀黃、黑膠黑、鐵鏽紅、暖米。", audience: "文青樂迷、約會情侶、懷舊收藏家、獨立音樂人。", preference: "炭焙烏龍、伯爵奶、酒香／焦糖系特調、少冰。", interaction: "會拿歌單或專輯名稱當暗號點單，在意杯套質感與尾韻。", img: "https://iili.io/9f4S6Eqb.png", multiplier: 1.26, ratingBonus: 0.19 },
+      { id: 14, name: "海底水族館飲品站", themeTitle: "海底水族館飲品站", decor: "拱形水波紋投影、深海藍磁磚、氣泡柱隔屏、貝殼托盤。", palette: "深海藍、浪花白、珊瑚粉、薄荷青。", audience: "親子家庭、小朋友、海洋控、假日觀光客。", preference: "爆爆珠、寒天晶球、果凍系、清爽甜口。", interaction: "吵著要看「會發光／會爆開」的配料，對吸管造型和杯身彩蛋最執著。", img: "https://iili.io/xNBFciVf.png", multiplier: 1.25, ratingBonus: 0.17 },
+      { id: 15, name: "深夜食堂豆乳屋", themeTitle: "深夜食堂豆乳屋", decor: "暖木拉門、手寫木牌、陶碗與厚玻璃杯、低照度吊燈。", palette: "豆乳米、焦糖褐、炭灰、暖橘。", audience: "加班族、失眠者、養生派、獨食夜歸人。", preference: "豆漿、燕麥奶、黑糖／生薑／芋泥溫熱飲。", interaction: "語氣疲憊但好相處，喜歡店員多問一句「今天累不累」並給暖胃搭配。", img: "https://iili.io/YZWYRavp.png", multiplier: 1.24, ratingBonus: 0.18 },
+      { id: 16, name: "太空補給站特調艙", themeTitle: "太空補給站特調艙", decor: "銀白艙壁、警示條紋、管線造型吸管架、銀箔杯套。", palette: "航太銀、霜白、警示橘、星雲靛。", audience: "科幻迷、學生黨、嘗鮮獵奇客、實況主。", preference: "分層漸層飲、奶蓋＋果露、命名誇張的限定款。", interaction: "把點單當「補給任務」，越奇怪的組合越想試，翻車也會當作節目效果。", img: "https://iili.io/zFEPCrq1.png", multiplier: 1.25, ratingBonus: 0.16 },
+      { id: 17, name: "歐式溫室花房吧", themeTitle: "歐式溫室花房吧", decor: "鐵件玻璃窗、大理石桌面、藤編椅、瓷器杯墊、自然採光感。", palette: "奶油白、鼠尾草綠、玫瑰粉、黃銅金。", audience: "下午茶閨蜜、穿搭客、甜點控、攝影師。", preference: "奶霜、開心果／榛果醬、草莓／覆盆莓系。", interaction: "出杯前一定先拍照，對奶蓋厚度、拉花與甜膩平衡要求很高。", img: "https://iili.io/BsuGcZLp.png", multiplier: 1.27, ratingBonus: 0.20 },
+      { id: 18, name: "街頭塗鴉滑板亭", themeTitle: "街頭塗鴉滑板亭", decor: "噴漆磚牆、滑板deck掛飾、鐵網圍欄、貼紙拼貼櫃。", palette: "塗鴉黃、磚紅、水泥灰、電光綠。", audience: "中學生、街舞／滑板少年、揪團客、潮流玩家。", preference: "大杯咀嚼系、檸檬／百香果系、高甜度爽感。", interaction: "講話快、愛湊單加料，喜歡「超大杯、料爆多、夠冰」的爽快感。", img: "https://iili.io/qQvFL5hh.png", multiplier: 1.23, ratingBonus: 0.15 },
+      { id: 19, name: "神社繪馬祈願鋪", themeTitle: "神社繪馬祈願鋪", decor: "朱紅鳥居框、木製繪馬牆、紙燈籠、榻榻米等候區。", palette: "朱紅、檜木色、和紙白、墨黑。", audience: "觀光客、儀式感玩家、抽籤控、御朱印迷。", preference: "抹茶、焙茶、櫻花／桂花糖漿限定款。", interaction: "會把飲品當「御守／開運飲」，喜歡搭配運勢籤文或吉凶評價。", img: "https://iili.io/Hrm7Nb79.png", multiplier: 1.26, ratingBonus: 0.21 },
+      { id: 20, name: "實驗室風味工坊", themeTitle: "實驗室風味工坊", decor: "白磁磚實驗台、量杯與滴管擺飾、試管糖漿架、護目鏡裝飾。", palette: "實驗白、冰川藍、試管綠、琥珀棕。", audience: "配方考據黨、挑剔美食家、挑戰魔王客、研發控。", preference: "指定合成配方、酸苦平衡、隱藏版／惡搞特調。", interaction: "會用「比例、酸度、實驗編號」講評，對精準還原圖鑑配方的店家給超高小費。", img: "https://iili.io/JccSQHBe.png", multiplier: 1.25, ratingBonus: 0.17 },
+      { id: 21, name: "懷舊冰室", themeTitle: "經典港式冰室與老街記憶", decor: "綠白格地磚、卡座、復古吊扇、手寫餐牌", palette: "薄荷綠、奶白、木褐", audience: "街坊長輩、懷舊文青、遊客", preference: "紅茶、奶茶、紅豆冰，甜度偏高", interaction: "老歌點播牆，猜中歌名送免費加料", img: "https://iili.io/fT6hfDoy.png", multiplier: 1.23, ratingBonus: 0.18 },
+      { id: 22, name: "雨夜文青", themeTitle: "安靜閱讀與雨天躲藏的小角落", decor: "大片落地窗、舊書牆、黃銅檯燈", palette: "霧藍、深灰、暖黃", audience: "學生、作家、獨處客", preference: "熱茶、伯爵茶、低糖飲品", interaction: "雨天限定牛皮紙杯套，可留下一句短詩", img: "https://iili.io/TQGs22jW.png", multiplier: 1.24, ratingBonus: 0.19 },
+      { id: 23, name: "深夜酒館", themeTitle: "大人系微醺與下班後的情緒寄放處", decor: "長吧台、發光酒櫃、皮革高腳椅、昏黃壁燈", palette: "酒紅、墨黑、琥珀金", audience: "下班族、夜貓子、成年情侶", preference: "紅酒、白蘭地特調，單價高", interaction: "說出今日心情，由店員客製調飲（酒類須查驗年齡）", img: "https://iili.io/HwAeJX9F.png", multiplier: 1.28, ratingBonus: 0.18 },
+      { id: 24, name: "甜品控基地", themeTitle: "精緻夢幻的甜點與手搖跨界空間", decor: "玻璃甜點櫃、圓弧沙發、馬卡龍擺飾、小圓桌", palette: "淺粉、奶白、淡紫", audience: "甜點迷、閨蜜團、慶生客", preference: "布丁、奶蓋、OREO，全糖多料", interaction: "自選三種配料，疊出專屬拍照甜品杯", img: "https://iili.io/o1MSnKLU.png", multiplier: 1.25, ratingBonus: 0.17 },
+      { id: 25, name: "星座占卜屋", themeTitle: "神秘星象與每日運勢特調", decor: "星圖天花板、絨布簾、水晶球、木質籤筒", palette: "靛紫、銀白、午夜藍", audience: "占卜迷、年輕女性、聯名收藏客", preference: "星座限定漸層飲、果香氣泡茶", interaction: "抽每日運勢籤，依籤文決定隱藏配料", img: "https://iili.io/hMSoB9tQ.png", multiplier: 1.24, ratingBonus: 0.16 },
+      { id: 26, name: "校園放學後", themeTitle: "青春回憶與社團聚會的補給站", decor: "課桌椅、黑板菜單、鐵皮置物櫃、獎狀牆", palette: "天藍、米黃、粉筆白", audience: "學生、社團、年輕上班族", preference: "平價大杯、珍珠、冰沙、雪泡", interaction: "集點兌換「乖寶寶獎狀」，黑板開放塗鴉留言", img: "https://iili.io/RU8bE2tJ.png", multiplier: 1.20, ratingBonus: 0.15 },
+      { id: 27, name: "熱帶果園", themeTitle: "陽光、鮮果與現搖清爽能量", decor: "藤編椅、木質水果攤車、大型龜背芋、遮陽棚", palette: "芒果黃、葉綠、珊瑚橘", audience: "健身族、親子、消暑客", preference: "鮮果茶、檸檬系、少糖微冰", interaction: "自選當季水果組合，現場搖製並展示果肉比例", img: "https://iili.io/UogLGcn2.png", multiplier: 1.24, ratingBonus: 0.17 },
+      { id: 28, name: "和風茶屋", themeTitle: "靜謐茶韻與季節和菓子", decor: "榻榻米座位、木格柵、紙拉門、石燈籠擺設", palette: "抹茶綠、原木、櫻粉", audience: "茶迷、日系愛好者、安靜客", preference: "宇治抹茶、焙茶、玄米茶、蕨餅", interaction: "吧台手刷茶體驗，搭配季節糖漿與小點", img: "https://iili.io/o8rHvWNg.png", multiplier: 1.25, ratingBonus: 0.20 },
+      { id: 29, name: "電玩街機廳", themeTitle: "復古遊戲與潮流霓虹夜店感", decor: "街機機台、像素馬賽克牆、霓虹燈管、高腳圓桌", palette: "電光紫、螢光綠、消光黑", audience: "遊戲玩家、年輕情侶、潮流青年", preference: "氣泡水、爆爆珠、獵奇水果特調", interaction: "店內機台挑戰高分，贏取免費升杯券", img: "https://iili.io/4GVNyT7J.png", multiplier: 1.22, ratingBonus: 0.16 },
+      { id: 30, name: "寵物友善小院", themeTitle: "毛孩散步途中的休憩花園", decor: "戶外木棧台、人工草皮、牽繩掛鉤、矮柵欄", palette: "草綠、燕麥色、淺木", audience: "飼主、家庭客、附近散步街坊", preference: "鮮奶茶、燕麥奶、輕食外帶杯", interaction: "寵物拍立得牆，每月票選「最佳店寵明星」", img: "https://iili.io/T879LVbV.png", multiplier: 1.24, ratingBonus: 0.19 },
+      { id: 31, name: "復古花磚冰室風", themeTitle: "八〇年代街角冰室", decor: "綠白格地磚、墨綠卡座、磨石子吧台、白鐵杯架", palette: "薄荷綠、奶白、胡桃木", audience: "重溫舊夢的熟客、長輩、懷舊攝影客", preference: "經典茶飲、紅豆與芋泥等傳統配料", interaction: "吧台設有老式按鈴，出餐時可享懷舊廣播播報", img: "https://iili.io/NP5Jtzph.png", multiplier: 1.26, ratingBonus: 0.20 },
+      { id: 32, name: "日系極簡原木風", themeTitle: "減壓留白的安靜茶角", decor: "無節松木吧台、亞麻布簾、極簡圓凳、間接照明", palette: "淺木、米白、暖灰", audience: "上班族、獨處客、極簡生活愛好者", preference: "原茶、無糖茶底、燕麥奶拿鐵", interaction: "安靜區不主動推銷，採用木質號碼牌無聲取餐", img: "https://iili.io/uoMKpR8e.png", multiplier: 1.25, ratingBonus: 0.18 },
+      { id: 33, name: "法式奶油輕奢風", themeTitle: "午後沙龍與拍照打卡點", decor: "拱門造型牆、大理石紋小圓桌、絲絨單椅、黃銅吊燈", palette: "奶油白、香檳金、淺粉", audience: "網美客群、閨蜜下午茶、情侶", preference: "奶蓋系、水果冰沙、層次感漸層杯", interaction: "窗邊設自然光拍照角，打卡可換迷你餅乾碎", img: "https://iili.io/Nvy3atUy.png", multiplier: 1.29, ratingBonus: 0.20 },
+      { id: 34, name: "工業水泥倉庫風", themeTitle: "俐落硬派的城市咖啡感", decor: "清水模牆面、外露軌道燈、黑色鐵件高腳椅、長排吧台", palette: "水泥灰、消光黑、鐵鏽褐", audience: "設計師、工程師、外帶效率客", preference: "咖啡、炭焙烏龍、氣泡水特調", interaction: "吧台一字排開，客人可近距離觀看調飲手搖過程", img: "https://iili.io/WWfakSp5.png", multiplier: 1.23, ratingBonus: 0.16 },
+      { id: 35, name: "森林植栽溫室風", themeTitle: "都市裡的綠色呼吸空間", decor: "吊掛蕨類、原木層架、玻璃採光罩、籐編腳凳", palette: "苔蘚綠、暖白、陶土橘", audience: "親子家庭、追求放鬆的女性、自然愛好者", preference: "清爽鮮果茶、草本茶、少糖健康配料", interaction: "每桌附贈一盆小型植栽，點餐後可獲得種子紙吊牌", img: "https://iili.io/vZ45L33N.png", multiplier: 1.26, ratingBonus: 0.19 },
+      { id: 36, name: "賽博霓虹街頭風", themeTitle: "迷幻電子與未來都市感", decor: "紫藍霓虹燈帶、黑色烤漆吧台、像素電子看板、不鏽鋼桌", palette: "電光藍、螢光紫、金屬灰", audience: "潮流青年、街拍客、喜愛獵奇感的年輕人", preference: "漸層氣泡飲、爆爆珠、螢光色系特調", interaction: "吧台設有故障藝術風拍照螢幕，消費可拍電子快照", img: "https://iili.io/p2L8MKt2.png", multiplier: 1.26, ratingBonus: 0.17 },
+      { id: 37, name: "英式古典書齋風", themeTitle: "沈穩睿智的學術沙龍感", decor: "深色木書架、皮質沙發、格紋桌布、黃銅桌燈", palette: "森林綠、酒紅、深褐", audience: "文字工作者、研究者、追求質感的商務客", preference: "厚重茶底、熱鮮奶茶、傳統配方", interaction: "書架書籍提供借閱，可在書中留下紙質書籤交換心得", img: "https://iili.io/g61opups.png", multiplier: 1.27, ratingBonus: 0.20 },
+      { id: 38, name: "地中海藍白小鎮風", themeTitle: "度假般的悠閒與清爽感", decor: "拱形窗戶、白牆、藍色門框、馬賽克磁磚拼圖", palette: "海藍、純白、磚紅", audience: "度假客、年輕情侶、喜愛清爽風格的客人", preference: "檸檬系、薄荷飲品、大杯消暑茶", interaction: "戶外區設置藍色遮陽傘，隨餐附贈小遮陽傘裝飾", img: "https://iili.io/2mGMBoUT.png", multiplier: 1.25, ratingBonus: 0.18 },
+      { id: 39, name: "波西米亞民族風", themeTitle: "流浪浪漫與溫暖的異域感", decor: "編織掛毯、彩色抱枕、民族紋樣地毯、低矮茶几", palette: "赭紅、土黃、松石綠", audience: "藝術家、隨興的年輕族群、女性小團體", preference: "香料茶、熱可可、桂圓或果乾系特調", interaction: "設有流蘇許願繩與手作串珠角，點單可挑一枚民族風杯套或小吊飾", img: "https://iili.io/6qgCV9zP.png", multiplier: 1.24, ratingBonus: 0.17 },
+      { id: 40, name: "星辰露營帳篷風", themeTitle: "城市裡的小型夜營與療癒火光", decor: "帆布帳篷隔間、露營摺疊椅、暖黃營燈、木箱邊桌", palette: "卡其、軍綠、暖橘", audience: "露營控、夜貓族、想放空的情侶", preference: "炭焙茶拿鐵、蜂蜜檸檬、熱飲或冰沙系", interaction: "出餐附迷你露營杯墊，桌上可點電子蠟燭並寫下今晚的小願望", img: "https://iili.io/ubmRRs7A.png", multiplier: 1.25, ratingBonus: 0.18 }
+    ];
+
+    const UNIFORMS = [
+      { id: "U-01", key: "基礎奶茶店制服", name: "基礎奶茶店制服", tier: "R", bonus: "靈巧＋3、親和＋3；體力消耗－5%；每日首次接待有 10% 機率＋5% 消費", desc: "米白短袖上衣、咖啡色圍裙、深棕長褲或短裙，搭配簡單布章。" },
+      { id: "U-02", key: "港式冰室復古制服", name: "港式冰室復古制服", tier: "R", bonus: "魅力＋5、口才＋5、親和＋4；客人耐心下降速度－8%", desc: "墨綠與白色拼色上衣、紅色滾邊、復古圍裙、白色長褲或短裙，搭配紅色領巾。" },
+      { id: "U-03", key: "日式喫茶店制服", name: "日式喫茶店制服", tier: "R", bonus: "智力＋5、靈巧＋4、魅力＋4；高級飲品失敗率－10%", desc: "奶油白襯衫、深綠背心、棕色圍裙、米色長褲或格紋裙，搭配小領結。" },
+      { id: "U-04", key: "韓國首爾咖啡館制服", name: "韓國首爾咖啡館制服", tier: "SR", bonus: "魅力＋7、口才＋4、親和＋4；打卡客好感度＋10%", desc: "霧粉與奶油白上衣、淺木色圍裙、米白長褲或短裙，搭配簡約金屬胸針。" },
+      { id: "U-05", key: "泰國夜市熱帶制服", name: "泰國夜市熱帶制服", tier: "SR", bonus: "力量＋5、耐疲勞＋6、口才＋4；高峰時段體力消耗－10%", desc: "橘紅與翡翠綠拼色上衣、藤編感圍裙、熱帶植物圖案腰帶，搭配輕便短褲或長裙。" },
+      { id: "U-06", key: "台灣古早味茶舖制服", name: "台灣古早味茶舖制服", tier: "SR", bonus: "親和＋6、智力＋4、靈巧＋4；長輩與家庭客耐心＋12%", desc: "米白上衣、紅磚色圍裙、深棕長褲或及膝裙，搭配布扣與復古頭巾。" },
+      { id: "U-07", key: "北歐極簡茶屋制服", name: "北歐極簡茶屋制服", tier: "SSR", bonus: "智力＋8、靈巧＋6、魅力＋4；工作效率＋8%、體力消耗－8%", desc: "淺灰與米白上衣、黑色細肩帶圍裙、直筒長褲或簡約長裙，搭配銀色胸牌。" },
+      { id: "U-08", key: "夢幻公主甜品制服", name: "夢幻公主甜品制服", tier: "SSR", bonus: "魅力＋10、親和＋7、口才＋5；打卡與情侶客好感度＋15%", desc: "櫻花粉與奶油白層次上衣、蕾絲圍裙、蝴蝶結腰帶、蓬鬆短裙或長裙，搭配珍珠飾品。" },
+      { id: "U-09", key: "街頭潮流工裝制服", name: "街頭潮流工裝制服", tier: "UR", bonus: "口才＋8、力量＋7、耐疲勞＋7；高峰期速度＋10%、體力消耗－10%", desc: "黑色與螢光綠拼接工裝外套、多口袋圍裙、工裝長褲或短裙，搭配棒球帽與金屬鏈。" },
+      { id: "U-10", key: "自然農場果茶制服", name: "自然農場果茶制服", tier: "UR", bonus: "智力＋9、靈巧＋8、親和＋8、耐疲勞＋6；全體體力消耗－12%", desc: "草綠與米白亞麻上衣、藤編感圍裙、原木扣、寬鬆長褲或棉麻長裙，搭配小草帽與植物胸針。" }
+    ];
+
+    const ALL_STAFF = [
+      {
+        id: "R-01", name: "林佳琪", gender: "女", rarity: "R", rarityLabel: "R 級", role: "收銀員",
+        status: "元氣待命執勤中", hp: 100, morale: 88, salary: "$180／小時",
+        stats: { 魅力: 78, 靈巧: 58, 口才: 72, 親和: 92, 智力: 62, 力量: 45, 耐疲勞: 60 },
+        bio: "個性溫和、記性好，能快速記住常客喜好，適合處理一般點餐與簡單客訴。",
+        skill: "【熟客記憶】每日第 5 位常客到店時，有 35% 機率觸發，客人消費金額增加 8%。",
+        motto: "「每一位客人，都值得一個溫暖的微笑。」",
+        avatar: "https://iili.io/3K9XrARR.png",
+        uniforms: {
+          "基礎奶茶店制服": "https://iili.io/2Vxt9UeT.png",
+          "港式冰室復古制服": "https://iili.io/khpSnL64.png",
+          "日式喫茶店制服": "https://iili.io/RqgVHYiB.png",
+          "韓國首爾咖啡館制服": "https://iili.io/UhwZ4Q8S.png",
+          "泰國夜市熱帶制服": "https://iili.io/Cnp27DUX.png",
+          "台灣古早味茶舖制服": "https://iili.io/GtwBopof.png",
+          "北歐極簡茶屋制服": "https://iili.io/NkQzxpmY.png",
+          "夢幻公主甜品制服": "https://iili.io/J7dRhr4z.png",
+          "街頭潮流工裝制服": "https://iili.io/ctTbAg6Z.png",
+          "自然農場果茶制服": "https://iili.io/t58iEdKv.png"
+        }
+      },
+      {
+        id: "R-02", name: "陳宇翔", gender: "男", rarity: "R", rarityLabel: "R 級", role: "製作員",
+        status: "專注備杯待命中", hp: 100, morale: 86, salary: "$180／小時",
+        stats: { 魅力: 58, 靈巧: 88, 口才: 55, 親和: 62, 智力: 64, 力量: 68, 耐疲勞: 84 },
+        bio: "動作快速、配方記憶力強，能穩定完成基礎飲品，但應對突發客人的能力較普通。",
+        skill: "【穩定出杯】連續製作 5 杯飲品後，下一杯製作時間縮短 10%。",
+        motto: "「沒有完美的配方，只有不斷追求完美的雙手。」",
+        avatar: "https://iili.io/Br8SidoN.png",
+        uniforms: {
+          "基礎奶茶店制服": "https://iili.io/J6qdPrak.png",
+          "港式冰室復古制服": "https://iili.io/4gGmf2DX.png",
+          "日式喫茶店制服": "https://iili.io/8aEyu3PY.png",
+          "韓國首爾咖啡館制服": "https://iili.io/MdfZDhNT.png",
+          "泰國夜市熱帶制服": "https://iili.io/GgS4cf5W.png",
+          "台灣古早味茶舖制服": "https://iili.io/S96KpKpa.png",
+          "北歐極簡茶屋制服": "https://iili.io/amwihhHu.png",
+          "夢幻公主甜品制服": "https://iili.io/82EsNHEp.png",
+          "街頭潮流工裝制服": "https://iili.io/TcduLC6g.png",
+          "自然農場果茶制服": "https://iili.io/avwg1k8z.png"
+        }
+      },
+      {
+        id: "SR-01", name: "蘇映晴", gender: "女", rarity: "SR", rarityLabel: "SR 級", role: "親和接待員",
+        status: "細心迎賓中", hp: 100, morale: 92, salary: "$230／小時",
+        stats: { 魅力: 86, 靈巧: 70, 口才: 82, 親和: 95, 智力: 74, 力量: 48, 耐疲勞: 68 },
+        bio: "擅長觀察客人情緒，能把抱怨轉化為再次消費的機會，也很適合接待家庭客與長輩。",
+        skill: "【暖心安撫】遇到負面評價客人時，有 50% 機率成功安撫，評價＋0.3★。",
+        motto: "「先理解客人的心情，再處理杯子裡的問題。」",
+        avatar: "https://iili.io/JXTJzHWV.png",
+        uniforms: {
+          "基礎奶茶店制服": "https://iili.io/KF6PimaG.png",
+          "港式冰室復古制服": "https://iili.io/uXo4JnnC.png",
+          "日式喫茶店制服": "https://iili.io/Xw19qC9V.png",
+          "韓國首爾咖啡館制服": "https://iili.io/LYmZagmD.png",
+          "泰國夜市熱帶制服": "https://iili.io/bs9FV2KS.png",
+          "台灣古早味茶舖制服": "https://iili.io/XXftJsTc.png",
+          "北歐極簡茶屋制服": "https://iili.io/DxcX312i.png",
+          "夢幻公主甜品制服": "https://iili.io/gZVixWqT.png",
+          "街頭潮流工裝制服": "https://iili.io/pjesYPLQ.png",
+          "自然農場果茶制服": "https://iili.io/h3A51NoT.png"
+        }
+      },
+      {
+        id: "SR-02", name: "趙承瀚", gender: "男", rarity: "SR", rarityLabel: "SR 級", role: "備料製作員",
+        status: "後場備料就緒", hp: 100, morale: 90, salary: "$235／小時",
+        stats: { 魅力: 62, 靈巧: 90, 口才: 64, 親和: 70, 智力: 78, 力量: 82, 耐疲勞: 90 },
+        bio: "體力好、動作有條理，擅長備料、補貨與高峰期支援，能降低後場混亂。",
+        skill: "【高效備料】每日開店前自動備料一次，原料浪費率－10%；高峰期速度＋8%。",
+        motto: "「後場夠穩，前場才能夠從容。」",
+        avatar: "https://iili.io/oqVr8xtF.png",
+        uniforms: {
+          "基礎奶茶店制服": "https://iili.io/5e7Lrrk3.png",
+          "港式冰室復古制服": "https://iili.io/LZrFQ5nw.png",
+          "日式喫茶店制服": "https://iili.io/NzE1AU7s.png",
+          "韓國首爾咖啡館制服": "https://iili.io/MufVfvDj.png",
+          "泰國夜市熱帶制服": "https://iili.io/6PFGXd7F.png",
+          "台灣古早味茶舖制服": "https://iili.io/ahpeVKjD.png",
+          "北歐極簡茶屋制服": "https://iili.io/ttCneyeH.png",
+          "夢幻公主甜品制服": "https://iili.io/q2551FAk.png",
+          "街頭潮流工裝制服": "https://iili.io/zeqnVcPo.png",
+          "自然農場果茶制服": "https://iili.io/v4ougAeY.png"
+        }
+      },
+      {
+        id: "SSR-01", name: "顧允謙", gender: "男", rarity: "SSR", rarityLabel: "SSR 級", role: "首席特調師",
+        status: "研發特調中", hp: 100, morale: 95, salary: "$280／小時",
+        stats: { 魅力: 84, 靈巧: 97, 口才: 72, 親和: 76, 智力: 94, 力量: 60, 耐疲勞: 78 },
+        bio: "對風味、層次與外觀有極高要求，能把普通配方調整成具有記憶點的招牌飲品。",
+        skill: "【匠心獨運】25% 機率評價＋0.5★；達 4.5★ 以上有 20% 機率社群擴散。",
+        motto: "「飲料不只是解渴，它應該是一場感官的盛宴。」",
+        avatar: "https://iili.io/FvuWG86D.png",
+        uniforms: {
+          "基礎奶茶店制服": "https://iili.io/USKyA8MR.png",
+          "港式冰室復古制服": "https://iili.io/Jn2jMFxN.png",
+          "日式喫茶店制服": "https://iili.io/LBznJBXV.png",
+          "韓國首爾咖啡館制服": "https://iili.io/V7Cqpv45.png",
+          "泰國夜市熱帶制服": "https://iili.io/fR7BzS9h.png",
+          "台灣古早味茶舖制服": "https://iili.io/SAmTEfPC.png",
+          "北歐極簡茶屋制服": "https://iili.io/nkMsRMhz.png",
+          "夢幻公主甜品制服": "https://iili.io/dod4zfNv.png",
+          "街頭潮流工裝制服": "https://iili.io/HuQvDBBs.png",
+          "自然農場果茶制服": "https://iili.io/Ab2CwWsH.png"
+        }
+      },
+      {
+        id: "SSR-02", name: "葉向晚", gender: "女", rarity: "SSR", rarityLabel: "SSR 級", role: "品牌行銷策劃",
+        status: "策劃話題中", hp: 100, morale: 96, salary: "$290／小時",
+        stats: { 魅力: 98, 靈巧: 72, 口才: 96, 親和: 90, 智力: 88, 力量: 45, 耐疲勞: 72 },
+        bio: "擅長設計話題、經營社群與吸引年輕客群，能把店鋪特色轉化成可傳播的活動。",
+        skill: "【話題女王】每日首次接待年輕或打卡客觸發魅力檢定，營收＋15%。",
+        motto: "「好的產品需要好的故事，而我就是那個最會說故事的人。」",
+        avatar: "https://iili.io/qn2CXumi.png",
+        uniforms: {
+          "基礎奶茶店制服": "https://iili.io/4oM6YFbS.png",
+          "港式冰室復古制服": "https://iili.io/2jiFRGEz.png",
+          "日式喫茶店制服": "https://iili.io/WCg93Vhd.png",
+          "韓國首爾咖啡館制服": "https://iili.io/qxXzkWBM.png",
+          "泰國夜市熱帶制服": "https://iili.io/daUL4WyU.png",
+          "台灣古早味茶舖制服": "https://iili.io/cFZb1Vvz.png",
+          "北歐極簡茶屋制服": "https://iili.io/axrpG6CY.png",
+          "夢幻公主甜品制服": "https://iili.io/kcxM9y5b.png",
+          "街頭潮流工裝制服": "https://iili.io/h8kY1BAW.png",
+          "自然農場果茶制服": "https://iili.io/qHxWHrmb.png"
+        }
+      },
+      {
+        id: "UR-01", name: "沈曜", gender: "男", rarity: "UR", rarityLabel: "UR 級", role: "店舖總監／營運大師",
+        status: "全場調度中", hp: 100, morale: 100, salary: "$380／小時",
+        stats: { 魅力: 90, 靈巧: 92, 口才: 94, 親和: 88, 智力: 98, 力量: 86, 耐疲勞: 96 },
+        bio: "同時精通前場接待、後場管理、庫存規劃與客人心理，是能獨立撐起高峰期的傳奇店長。",
+        skill: "【全場調度】高峰期全員速度＋15%、體力消耗－12%；結算 30% 機率省 8% 原料成本。",
+        motto: "「真正的效率，不是做得更快，而是讓每個人都做對的事。」",
+        avatar: "https://iili.io/CneiuJjM.webp",
+        uniforms: {
+          "基礎奶茶店制服": "https://iili.io/nf8Jj5TM.png",
+          "港式冰室復古制服": "https://iili.io/awzwqxAF.png",
+          "日式喫茶店制服": "https://iili.io/FmNJSkz8.png",
+          "韓國首爾咖啡館制服": "https://iili.io/33fa4FAq.png",
+          "泰國夜市熱帶制服": "https://iili.io/ubnc2Da9.png",
+          "台灣古早味茶舖制服": "https://iili.io/aiMMokTV.png",
+          "北歐極簡茶屋制服": "https://iili.io/aZS6JR1i.png",
+          "夢幻公主甜品制服": "https://iili.io/NQnuam8o.png",
+          "街頭潮流工裝制服": "https://iili.io/wNBALsLr.png",
+          "自然農場果茶制服": "https://iili.io/NcZBuhaD.png"
+        }
+      },
+      {
+        id: "UR-02", name: "白知夏", gender: "女", rarity: "UR", rarityLabel: "UR 級", role: "傳奇風味設計師",
+        status: "靈感共鳴中", hp: 100, morale: 100, salary: "$390／小時",
+        stats: { 魅力: 96, 靈巧: 99, 口才: 88, 親和: 92, 智力: 97, 力量: 58, 耐疲勞: 84 },
+        bio: "能從客人的口味偏好、季節食材與店鋪主題中創造限定飲品，兼具藝術感與商業價值。",
+        skill: "【季節靈感】每週生成 1 次限定特調靈感（評價＋0.5★、售價＋10%），25% 機率社群擴散。",
+        motto: "「最好的味道，是讓客人喝到屬於這個時刻的驚喜。」",
+        avatar: "https://iili.io/Kb4mdGzw.png",
+        uniforms: {
+          "基礎奶茶店制服": "https://iili.io/UUqEYdtC.png",
+          "港式冰室復古制服": "https://iili.io/iqsWGR3r.png",
+          "日式喫茶店制服": "https://iili.io/hsPwtGkG.png",
+          "韓國首爾咖啡館制服": "https://iili.io/gKq41UDA.png",
+          "泰國夜市熱帶制服": "https://iili.io/JFK5ayBn.png",
+          "台灣古早味茶舖制服": "https://iili.io/XgiSuZBN.png",
+          "北歐極簡茶屋制服": "https://iili.io/eYR8F56x.png",
+          "夢幻公主甜品制服": "https://iili.io/Yn65qvAt.png",
+          "街頭潮流工裝制服": "https://iili.io/yySNkTEt.png",
+          "自然農場果茶制服": "https://iili.io/p75HeAEU.png"
+        }
+      }
+    ];
+
+    const INGREDIENT_POOL = Object.entries(INGREDIENT_IMAGES)
+      .filter(([k]) => k !== "冰水" && k !== "熱水")
+      .map(([name, img], i) => ({
+        name, img,
+        category: i % 4 === 0 ? "茶底" : i % 4 === 1 ? "水果" : i % 4 === 2 ? "乳製品" : "配料",
+        rarity: i % 15 === 0 ? "史詩" : i % 3 === 0 ? "稀有" : "普通"
+      }));
+
+    const state = {
+      step: 1,
+      ingredients: [],
+      scratched: [false, false, false, false, false],
+      theme: null,
+      staff: null,
+      uniform: null,
+      draftRecipe: null,
+      registeredRecipes: [],
+      stepNotice: { 1: "尚未抽籤", 2: "尚未抽取主題", 3: "尚未招募員工", 4: "尚未合成或登錄配方" }
+    };
+
+    function allScratched() { return state.ingredients.length === 5 && state.scratched.every(Boolean); }
+    function isStepDone(stepNum) {
+      if (stepNum === 1) return allScratched();
+      if (stepNum === 2) return Boolean(state.theme);
+      if (stepNum === 3) return Boolean(state.staff);
+      if (stepNum === 4) return state.registeredRecipes.length > 0;
+      return isStepDone(1) && isStepDone(2) && isStepDone(3) && isStepDone(4);
+    }
+    function canAccessStep(target) {
+      if (target === 1) return true;
+      for (let i = 1; i < target; i++) if (!isStepDone(i)) return false;
+      return true;
+    }
+
+    function renderStepper() {
+      const labels = ["① 抽原料", "② 選主題", "③ 招員工", "④ 合成配方", "⑤ 開業"];
+      document.getElementById("stepper").innerHTML = labels.map((label, i) => {
+        const s = i + 1;
+        const cls = ["step-pill", state.step === s ? "active" : "", isStepDone(s) ? "done" : ""].join(" ");
+        const prefix = isStepDone(s) ? "✓ " : (canAccessStep(s) ? "" : "🔒 ");
+        return `<button class="${cls}" ${canAccessStep(s) ? "" : "disabled"} onclick="goStep(${s})">${prefix}${label}</button>`;
+      }).join("");
+    }
+
+    function drawIngredients(autoReveal = false) {
+      const pool = [...INGREDIENT_POOL];
+      const picked = [];
+      while (picked.length < 5 && pool.length) {
+        picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      }
+      state.ingredients = picked;
+      state.scratched = [autoReveal, autoReveal, autoReveal, autoReveal, autoReveal];
+      state.stepNotice[1] = autoReveal ? "原料已選定" : "請刮開 5 格刮刮樂";
+      renderStepper();
+      renderStage();
+      if (!autoReveal) initScratchCanvases();
+    }
+
+    function initScratchCanvases() {
+      if (state.ingredients.length !== 5) return;
+      state.ingredients.forEach((_, idx) => {
+        const canvas = document.getElementById(`scratch-${idx}`);
+        if (!canvas || state.scratched[idx]) return;
+        const ctx = canvas.getContext("2d");
+        canvas.width = 120; canvas.height = 120;
+        ctx.fillStyle = "#b9bcc2"; ctx.fillRect(0, 0, 120, 120);
+        ctx.fillStyle = "#1f2a44"; ctx.font = "900 18px 'Noto Sans TC', sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(idx === 0 ? "基底" : `原料 ${idx + 1}`, 60, 60);
+
+        let drawing = false;
+        const scratchAt = (clientX, clientY) => {
+          const rect = canvas.getBoundingClientRect();
+          const x = ((clientX - rect.left) / rect.width) * canvas.width;
+          const y = ((clientY - rect.top) / rect.height) * canvas.height;
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let cleared = 0;
+          for (let i = 3; i < imgData.length; i += 4) if (imgData[i] < 128) cleared++;
+          if (cleared / (canvas.width * canvas.height) > 0.45 && !state.scratched[idx]) {
+            state.scratched[idx] = true;
+            canvas.remove();
+            if (allScratched()) {
+              state.stepNotice[1] = "原料已選定";
+              renderStepper(); renderStage();
+            }
+          }
+        };
+        canvas.addEventListener("pointerdown", e => { drawing = true; scratchAt(e.clientX, e.clientY); });
+        canvas.addEventListener("pointermove", e => { if (drawing) scratchAt(e.clientX, e.clientY); });
+        window.addEventListener("pointerup", () => { drawing = false; });
+      });
+    }
+
+    function drawStaff(tierFilter = "ALL") {
+      const pool = tierFilter === "ALL" ? ALL_STAFF : ALL_STAFF.filter(s => s.rarity === tierFilter);
+      state.staff = pool[Math.floor(Math.random() * pool.length)];
+      if (!state.uniform) state.uniform = UNIFORMS[0];
+      state.stepNotice[3] = `已招募 ${state.staff.rarityLabel} ${state.staff.name}`;
+      renderStepper();
+      renderStage();
+    }
+
+    function drawUniform() {
+      if (!state.staff) state.staff = ALL_STAFF[Math.floor(Math.random() * ALL_STAFF.length)];
+      state.uniform = UNIFORMS[Math.floor(Math.random() * UNIFORMS.length)];
+      state.stepNotice[3] = `${state.staff.rarityLabel} ${state.staff.name} × ${state.uniform.name}`;
+      renderStepper();
+      renderStage();
+    }
+
+    function buildRecipe() {
+      const names = Object.keys(RECIPE_IMAGES);
+      const hit = names.find(n => state.ingredients.some(i => n.includes(i.name)));
+      const chosenName = hit || `${state.ingredients[0]?.name || "紅茶"}特調`;
+      const img = RECIPE_IMAGES[hit] || RECIPE_IMAGES["珍珠奶茶"];
+      const price = Math.round(60 * (state.theme?.multiplier || 1.25));
+      const cost = 16;
+      return {
+        name: chosenName, img,
+        composition: `${state.ingredients.slice(0, 3).map(i => i.name).join("＋")}＋冰水`,
+        baseLiquid: `${state.ingredients[0]?.name || "紅茶"}＋冰水`,
+        toppings: `${state.ingredients[1]?.name || "珍珠"}＋${state.ingredients[2]?.name || "海鹽奶蓋"}`,
+        sweetIce: "微糖（3 分糖）／少冰",
+        price, cost, margin: price - cost,
+        themeBonus: `${state.theme?.name || "未定"}（營收 ×${state.theme?.multiplier || 1.25}）`,
+        staffBonus: `${state.staff?.id} ${state.staff?.name}（${state.uniform?.name || "基礎奶茶店制服"}）`,
+        signatureBase: `${state.ingredients[0]?.name || "紅茶"}・${chosenName}`
+      };
+    }
+
+    function renderStage() {
+      const container = document.getElementById("stageContainer");
+      const s = state.step;
+
+      if (s === 1) {
+        const slots = Array.from({ length: 5 }, (_, idx) => {
+          const item = state.ingredients[idx];
+          const revealed = item && state.scratched[idx];
+          return `<div class="scratch-slot">${item ? `<img src="${item.img}" alt="${item.name}" />` : ""}${!revealed ? `<canvas class="scratch-canvas" id="scratch-${idx}"></canvas>` : ""}</div>`;
+        }).join("");
+
+        const revealedCards = allScratched() ? `
+          <div class="grid-cards">
+            ${state.ingredients.map(i => `
+              <div class="item-card">
+                <img class="img-1x1" src="${i.img}" alt="${i.name}" />
+                <strong>${i.name}</strong>
+                <div><span class="badge">${i.category}</span> <span class="badge">${i.rarity}</span></div>
+                <span class="badge" style="background:#d9eedc;">已選入材料箱</span>
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+
+        container.innerHTML = `
+          <h2 class="stage-title">① 開局抽籤｜原料刮刮樂</h2>
+          <p class="stage-desc">刮開 5 格銀漆（或一鍵全刮）。冰水、熱水為常駐材料，不佔名額。</p>
+          <div class="cork-wrap">
+            <div class="ticket-card">
+              <div class="pin"></div>
+              <div class="stub-rail">
+                <div class="stub-vert">常駐不佔名額</div>
+                <div class="stub-chip"><div class="stub-circle" style="background-image:url(${INGREDIENT_IMAGES["冰水"]});border:2px solid #4fb7c9;"></div>冰水</div>
+                <div class="stub-chip"><div class="stub-circle" style="background-image:url(${INGREDIENT_IMAGES["熱水"]});border:2px solid #e8466a;"></div>熱水</div>
+                <div class="stub-vert">NO.0714-043</div>
+              </div>
+              <div class="ticket-head">
+                <div>
+                  <div style="font-size:10px;letter-spacing:4px;color:#e8466a;font-weight:900;">CRAZY SHAKE ・ 開店前限定</div>
+                  <div class="ticket-title">今日原料刮刮樂</div>
+                  <div style="font-size:10px;background:#1f2a44;color:#f6e7b8;padding:1px 6px;margin-top:4px;display:inline-block;">刮開決定今日獨家飲品基底</div>
+                </div>
+                <div class="sugar-seal">最高<br>100% 糖</div>
+              </div>
+              <div class="scratch-grid">${slots}</div>
+              <div class="ticket-rule">
+                <div style="font-weight:900;color:#e8466a;">開店抽籤規則（NO.0714-043）</div>
+                <div>• 常駐必有：冰水、熱水</div>
+                <div>新店前開放免費抽籤 5 種原材料，後續需花費資金抽取</div>
+              </div>
+              <div class="ticket-odds">
+                <div style="font-weight:900;color:#4fb7c9;margin-bottom:3px;">抽中率表</div>
+                <div>• 原作基底・經典配料・糖漿酒類：<b>約 35%</b></div>
+                <div>• 現代茶底・奶蓋・嚼感配料：<b>約 30%</b></div>
+                <div>• 水果・現代果香草本・蔬菜辛香：<b>約 20%</b></div>
+                <div>• 港／日／韓地區限定配料：<b>約 15%</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn" type="button" onclick="drawIngredients(false)">🎲 重設刮刮樂</button>
+            <button class="btn matcha" type="button" onclick="drawIngredients(true)">✨ 一鍵刮開全部</button>
+          </div>
+          ${revealedCards}
+          <div class="status-banner">狀態：${state.stepNotice[1]}</div>
+        `;
+        initScratchCanvases();
+      } else if (s === 2) {
+        const t = state.theme;
+        container.innerHTML = `
+          <h2 class="stage-title">② 隨機店鋪主題</h2>
+          <p class="stage-desc">從 40 款主題中隨機抽取（16:9 氛圍圖），完整顯示主題設定、裝潢、色調、客群與互動特色。</p>
+          <div class="action-row">
+            <button class="btn pink" type="button" onclick="drawTheme()">🎴 抽取店鋪主題</button>
+          </div>
+          ${t ? `
+            <div class="theme-card">
+              <img class="img-16x9" src="${t.img}" alt="${t.name}" />
+              <div style="margin-top:10px;">
+                <span class="badge">No.${t.id}</span>
+                <span class="badge">營收 ×${t.multiplier.toFixed(2)}</span>
+                <span class="badge">評價 ＋${t.ratingBonus.toFixed(2)}★</span>
+              </div>
+              <h3 style="margin:8px 0 4px;">${t.name}</h3>
+              <div class="meta-grid">
+                <div class="meta-item"><strong>主題：</strong>${t.themeTitle}</div>
+                <div class="meta-item"><strong>色調：</strong>${t.palette}</div>
+                <div class="meta-item"><strong>裝潢：</strong>${t.decor}</div>
+                <div class="meta-item"><strong>客人分類：</strong>${t.audience}</div>
+                <div class="meta-item"><strong>消費偏好：</strong>${t.preference}</div>
+                <div class="meta-item"><strong>互動特色：</strong>${t.interaction}</div>
+              </div>
+            </div>
+          ` : `<p style="text-align:center;color:var(--muted);">尚未抽取店鋪主題。</p>`}
+          <div class="status-banner">狀態：${state.stepNotice[2]}</div>
+        `;
+      } else if (s === 3) {
+        const st = state.staff;
+        const uni = state.uniform || UNIFORMS[0];
+        const uniImg = st ? (st.uniforms[uni.key] || st.uniforms["基礎奶茶店制服"]) : "";
+
+        container.innerHTML = `
+          <h2 class="stage-title">③ 免費招募員工｜R 級員工（含全池與制服抽籤）</h2>
+          <p class="stage-desc">支援全 8 位員工抽籤（R / SR / SSR / UR 各 1 男 1 女）與 10 款制服抽籤；下方以「左員工、右制服」3:4 完整顯示，制服放大 75%。</p>
+          <div class="action-row">
+            <button class="btn" type="button" onclick="drawStaff('R')">👤 免費招募 R 級員工</button>
+            <button class="btn matcha" type="button" onclick="drawStaff('ALL')">🎲 全部員工抽籤（R–UR）</button>
+            <button class="btn pink" type="button" onclick="drawUniform()">👔 制服抽籤（10 款）</button>
+          </div>
+          <div class="action-row" style="margin-top:0;">
+            <button class="btn ghost" type="button" onclick="drawStaff('SR')">SR 池</button>
+            <button class="btn ghost" type="button" onclick="drawStaff('SSR')">SSR 池</button>
+            <button class="btn blue" type="button" onclick="drawStaff('UR')">UR 池</button>
+          </div>
+          ${st ? `
+            <div class="staff-card">
+              <div class="staff-vs-uniform">
+                <div class="showcase-box">
+                  <span class="badge tier-${st.rarity}">${st.id}・${st.rarityLabel}</span>
+                  <img class="img-3x4-avatar" src="${st.avatar}" alt="${st.name}立繪" />
+                  <strong>${st.name}（${st.gender}）</strong>
+                  <div style="font-size:0.86rem;color:var(--muted);">${st.role}・${st.salary}</div>
+                </div>
+                <div class="showcase-box">
+                  <span class="badge tier-${uni.tier}">${uni.id}・${uni.tier} 級制服</span>
+                  <img class="img-3x4-uniform" src="${uniImg}" alt="${st.name}_${uni.name}" />
+                  <strong>${uni.name}</strong>
+                  <div style="font-size:0.86rem;color:var(--muted);margin-top:4px;">${uni.desc}</div>
+                  <div style="font-size:0.85rem;color:var(--matcha);font-weight:700;margin-top:4px;">加成：${uni.bonus}</div>
+                </div>
+              </div>
+              <div style="font-size:0.9rem;color:var(--muted);">狀態：${st.status} ｜ 體力 ${st.hp}% ｜ 士氣 ${st.morale}%</div>
+              <p style="margin:8px 0;">${st.bio}</p>
+              <div class="stat-chips">
+                ${Object.entries(st.stats).map(([k, v]) => `<span class="stat-chip">${k} ${v}</span>`).join("")}
+              </div>
+              <p style="margin:10px 0 4px;"><strong>專屬技能：</strong>${st.skill}</p>
+              <p style="margin:0;color:var(--muted);"><strong>座右銘：</strong>${st.motto}</p>
+            </div>
+          ` : `<p style="text-align:center;color:var(--muted);">尚未招募員工，請先點擊上方抽籤按鈕。</p>`}
+          <div class="status-banner">狀態：${state.stepNotice[3]}</div>
+        `;
+      } else if (s === 4) {
+        const r = state.draftRecipe;
+        const registered = r && state.registeredRecipes.some(x => x.name === r.name);
+        container.innerHTML = `
+          <h2 class="stage-title">④ 隨機合成配方</h2>
+          <p class="stage-desc">依刮開的原料與常駐冰水、熱水合成配方，並顯示對應的飲品成品圖。</p>
+          <div class="action-row">
+            <button class="btn" type="button" onclick="synthesizeRecipe()">🧋 合成新配方</button>
+          </div>
+          ${r ? `
+            <div class="recipe-card">
+              <div class="staff-vs-uniform">
+                <div style="max-width:260px;margin:0 auto;width:100%;">
+                  <img class="img-1x1" src="${r.img}" alt="${r.name}" />
+                </div>
+                <div>
+                  <span class="badge">★ 配方成品</span>
+                  <h3 style="margin:6px 0;">${r.name}</h3>
+                  <div class="meta-grid">
+                    <div class="meta-item"><strong>配方組成：</strong>${r.composition}</div>
+                    <div class="meta-item"><strong>基底液體：</strong>${r.baseLiquid}</div>
+                    <div class="meta-item"><strong>配料與頂層：</strong>${r.toppings}</div>
+                    <div class="meta-item"><strong>甜度冰塊：</strong>${r.sweetIce}</div>
+                    <div class="meta-item"><strong>單杯售價：</strong>$${r.price}</div>
+                    <div class="meta-item"><strong>預計毛利：</strong>+$${r.margin}／杯</div>
+                  </div>
+                  <p style="margin:8px 0 4px;"><strong>主題加成：</strong>${r.themeBonus}</p>
+                  <p style="margin:0 0 8px;"><strong>員工與制服：</strong>${r.staffBonus}</p>
+                  <button class="btn matcha" type="button" ${registered ? "disabled" : ""} onclick="registerRecipe()">
+                    ${registered ? "已登錄" : "登錄配方"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          ` : `<p style="text-align:center;color:var(--muted);">尚未合成配方。</p>`}
+          <div class="status-banner">狀態：${state.stepNotice[4]} ｜ 已登錄：${state.registeredRecipes.length}</div>
+        `;
+      } else {
+        const mainRecipe = state.registeredRecipes[0];
+        const t = state.theme;
+        const uni = state.uniform || UNIFORMS[0];
+        container.innerHTML = `
+          <h2 class="stage-title">⑤ 正式開業</h2>
+          <ul class="checklist">
+            <li>✅ 已抽取 5 種原材料（${state.ingredients.map(i => i.name).join("、")}）</li>
+            <li>✅ 已決定店鋪主題（${t.name}・${t.themeTitle}）</li>
+            <li>✅ 已招募員工（${state.staff.id} ${state.staff.name}・${state.staff.rarityLabel} × ${uni.name}）</li>
+            <li>✅ 已登錄新配方（${state.registeredRecipes.map(r => r.name).join("、")}）</li>
+            <li>⬜ 準備正式營業</li>
+          </ul>
+          <div class="recipe-card">
+            <img class="img-16x9" src="${t.img}" alt="${t.name}" />
+            <div class="meta-grid">
+              <div class="meta-item"><strong>主打基底：</strong>${mainRecipe.signatureBase}</div>
+              <div class="meta-item"><strong>預計毛利：</strong>+$${mainRecipe.margin}／杯</div>
+              <div class="meta-item"><strong>主題設定：</strong>${t.themeTitle}（×${t.multiplier.toFixed(2)}）</div>
+              <div class="meta-item"><strong>員工與制服：</strong>${state.staff.id} ${state.staff.name}（${uni.name}）</div>
+              <div class="meta-item"><strong>消費偏好：</strong>${t.preference}</div>
+              <div class="meta-item"><strong>互動特色：</strong>${t.interaction}</div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:20px;">
+            <a class="btn" href="${OPENING_URL}" target="_blank" rel="noopener noreferrer">
+              🚀 正式開業！前往 CaveDuck 建店與營業頁面
+            </a>
+            <div class="link-box">
+              <div><strong>開業建店連結：</strong><a href="${OPENING_URL}" target="_blank" rel="noopener noreferrer">${OPENING_URL}</a></div>
+              <div style="margin-top:8px;"><strong>配方調配測試參考：</strong></div>
+              <div>• <a href="https://namai99989-bot.github.io/CrazyShake/瘋狂搖搖杯_森林綠手帳版_Gemini.html" target="_blank" rel="noopener noreferrer">森林綠手帳版</a></div>
+              <div>• <a href="https://namai99989-bot.github.io/CrazyShake/瘋狂搖搖杯_手繪風手搖飲DIY調酒實驗室_美圖.html" target="_blank" rel="noopener noreferrer">手繪風手搖飲 DIY 調酒實驗室</a></div>
+              <div>• <a href="https://namai99989-bot.github.io/CrazyShake/瘋狂搖搖杯_豆包.html" target="_blank" rel="noopener noreferrer">豆包版</a></div>
+            </div>
+          </div>
+        `;
+      }
+      renderDock();
+    }
+
+    function renderDock() {
+      document.getElementById("prevBtn").disabled = state.step === 1;
+      document.getElementById("nextBtn").disabled = state.step >= 5 || !isStepDone(state.step);
+      document.getElementById("nextBtn").textContent = state.step === 4 ? "前往開業" : "下一步";
+      document.getElementById("dockStatus").textContent = `第 ${state.step} 步：${state.stepNotice[state.step] || "準備開業"}`;
+    }
+
+    function goStep(target) {
+      if (!canAccessStep(target)) return;
+      state.step = target;
+      renderStepper(); renderStage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function drawTheme() {
+      state.theme = THEMES[Math.floor(Math.random() * THEMES.length)];
+      state.stepNotice[2] = "主題已確認";
+      renderStepper(); renderStage();
+    }
+
+    function synthesizeRecipe() { state.draftRecipe = buildRecipe(); renderStage(); }
+
+    function registerRecipe() {
+      if (!state.draftRecipe) return;
+      if (!state.registeredRecipes.some(r => r.name === state.draftRecipe.name)) state.registeredRecipes.push(state.draftRecipe);
+      state.stepNotice[4] = "配方已登錄";
+      renderStepper(); renderStage();
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => { if (state.step > 1) goStep(state.step - 1); });
+    document.getElementById("nextBtn").addEventListener("click", () => { if (state.step < 5 && isStepDone(state.step)) goStep(state.step + 1); });
+    document.getElementById("rerollBtn").addEventListener("click", () => {
+      if (state.step === 1) drawIngredients(false);
+      else if (state.step === 2) drawTheme();
+      else if (state.step === 3) drawStaff("ALL");
+      else if (state.step === 4) synthesizeRecipe();
+      else goStep(1);
+    });
+
+    renderStepper();
+    renderStage();
+  </script>
+</body>
+</html>
